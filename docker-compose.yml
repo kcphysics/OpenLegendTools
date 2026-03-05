@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: ${DB_USER:-openlegend}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-openlegend}
+      POSTGRES_DB: ${DB_NAME:-openlegend_tools}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=${DB_USER:-openlegend}
+      - DB_PASSWORD=${DB_PASSWORD:-openlegend}
+      - DB_NAME=${DB_NAME:-openlegend_tools}
+      - MOCK_AUTH=true
+    volumes:
+      - ./backend:/app
+      - ./core-rules:/app/core-rules
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:8080
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
