@@ -32,7 +32,10 @@ The project is built using a modern, containerized stack defined via `docker-com
   - [x] Implement point-buy and quick build logic
   - [x] Create Character Sheet view
   - [x] Wire up save functionality to Backend API
-- [ ] **Character Creation Tool - Perks & Flaws**
-  - [ ] Add `Perks` and `Flaws` arrays of strings to `models.go` Character struct (and re-migrate DB)
-  - [ ] Add Form Inputs to Step 1 Basics for Users to enter custom Perks and Flaws
-  - [ ] Render the Perks and Flaws on the `CharacterSheet.svelte` component
+- [x] **Character Creation Tool - Perks & Flaws**
+  - [x] Add `Perks` and `Flaws` arrays of strings to `models.go` Character struct (and re-migrate DB)
+  - [x] Add Form Inputs to Step 1 Basics for Users to enter custom Perks and Flaws
+  - [x] Render the Perks and Flaws on the `CharacterSheet.svelte` component
+- [ ] **Character Creation Tool - Prebuilt Attributes & Campaigns**
+  - [ ] Implement Prebuilt Point Loadouts in Step 2 of the Wizard
+  - [ ] Create Campaign UI/UX to view grouped characters

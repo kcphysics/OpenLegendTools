@@ -1,5 +1,8 @@
 <script lang="ts">
-  import { characterDraft } from '../../stores/characterStore';
+  import { characterDraft, resetDraft } from '../../stores/characterStore';
+
+  type BuildMode = 'custom' | 'specialized' | 'well-rounded' | 'jack-of-all';
+  let mode: BuildMode = 'custom';
 
   const MAX_POINTS = 40;
 
@@ -49,7 +52,64 @@
 
   $: pointsRemaining = MAX_POINTS - pointsSpent;
 
+  // Track the custom distribution specifically for Point Buy switching
+  // This allows players to swap back to custom without losing their work
+  let customStats: Record<string, number> = {};
+
+  const applyPrebuild = (preset: BuildMode) => {
+    mode = preset;
+    
+    // Save current Custom state if they are moving away from it
+    if (preset !== 'custom' && mode === 'custom') {
+      attributes.forEach(a => {
+        customStats[a.id] = ($characterDraft as any)[a.id];
+      });
+    }
+
+    // Reset all attributes to 0
+    attributes.forEach(a => {
+      ($characterDraft as any)[a.id] = 0;
+    });
+
+    if (preset === 'specialized') {
+      // 5, 4, 3, 2, 2, 2 (Total cost: 40)
+      $characterDraft.might = 5;
+      $characterDraft.fortitude = 4;
+      $characterDraft.presence = 3;
+      $characterDraft.agility = 2;
+      $characterDraft.will = 2;
+      $characterDraft.learning = 2;
+    } else if (preset === 'well-rounded') {
+      // 4, 4, 3, 3, 3, 1, 1 (Total cost: 40)
+      $characterDraft.agility = 4;
+      $characterDraft.perception = 4;
+      $characterDraft.might = 3;
+      $characterDraft.fortitude = 3;
+      $characterDraft.will = 3;
+      $characterDraft.presence = 1;
+      $characterDraft.logic = 1;
+    } else if (preset === 'jack-of-all') {
+      // 3, 3, 3, 3, 3, 2, 2, 2, 1 (Total cost: 40)
+      $characterDraft.agility = 3;
+      $characterDraft.perception = 3;
+      $characterDraft.might = 3;
+      $characterDraft.fortitude = 3;
+      $characterDraft.will = 3;
+      $characterDraft.learning = 2;
+      $characterDraft.logic = 2;
+      $characterDraft.deception = 2;
+      $characterDraft.presence = 1;
+    } else if (preset === 'custom') {
+      // Restore the custom stats they had before
+       attributes.forEach(a => {
+        ($characterDraft as any)[a.id] = customStats[a.id] || 0;
+      });
+    }
+  };
+
   const updateAttribute = (attrId: string, increment: boolean) => {
+    if (mode !== 'custom') return; // Cannot edit points manually if using a preset
+    
     // @ts-ignore
     let currentScore = $characterDraft[attrId] || 0;
     
@@ -84,12 +144,76 @@
     <div class="mt-4 sm:mt-0 flex flex-col items-center justify-center bg-white dark:bg-gray-800 px-6 py-3 rounded-lg border-2 border-blue-500 shadow-sm">
       <span class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Points Remaining</span>
       <span class="text-3xl font-black {pointsRemaining === 0 ? 'text-green-500' : 'text-blue-600 dark:text-blue-400'}">
-        {pointsRemaining}
+        {mode === 'custom' ? pointsRemaining : '0'}
       </span>
     </div>
   </div>
 
-  <div class="space-y-10">
+  <!-- Build Method Selector -->
+  <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6 rounded-xl shadow-sm">
+    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Choose Generation Method</h3>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      
+      <button 
+        type="button" 
+        class="border-2 rounded-lg p-4 text-left transition-all {mode === 'custom' ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/30' : 'border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-700'}"
+        on:click={() => applyPrebuild('custom')}
+      >
+        <div class="font-bold text-gray-900 dark:text-white flex items-center justify-between">
+          Point Buy
+          {#if mode === 'custom'}
+            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+          {/if}
+        </div>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">Spend 40 points to customize scores.</p>
+      </button>
+
+      <button 
+        type="button" 
+        class="border-2 rounded-lg p-4 text-left transition-all {mode === 'specialized' ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/30' : 'border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-700'}"
+        on:click={() => applyPrebuild('specialized')}
+      >
+        <div class="font-bold text-gray-900 dark:text-white flex items-center justify-between">
+          Specialized Hero
+          {#if mode === 'specialized'}
+            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+          {/if}
+        </div>
+        <p class="text-sm font-mono text-gray-600 dark:text-gray-300 mt-2">5, 4, 3, 2, 2, 2</p>
+      </button>
+
+      <button 
+        type="button" 
+        class="border-2 rounded-lg p-4 text-left transition-all {mode === 'well-rounded' ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/30' : 'border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-700'}"
+        on:click={() => applyPrebuild('well-rounded')}
+      >
+        <div class="font-bold text-gray-900 dark:text-white flex items-center justify-between">
+          Well-Rounded
+          {#if mode === 'well-rounded'}
+            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+          {/if}
+        </div>
+        <p class="text-sm font-mono text-gray-600 dark:text-gray-300 mt-2">4, 4, 3, 3, 3, 1, 1</p>
+      </button>
+
+      <button 
+        type="button" 
+        class="border-2 rounded-lg p-4 text-left transition-all {mode === 'jack-of-all' ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/30' : 'border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-700'}"
+        on:click={() => applyPrebuild('jack-of-all')}
+      >
+        <div class="font-bold text-gray-900 dark:text-white flex items-center justify-between">
+          Jack of All Trades
+          {#if mode === 'jack-of-all'}
+            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+          {/if}
+        </div>
+        <p class="text-sm font-mono text-gray-600 dark:text-gray-300 mt-2">3, 3, 3, 3, 3, 2, 2, 2, 1</p>
+      </button>
+
+    </div>
+  </div>
+
+  <div class="space-y-10 {mode !== 'custom' ? 'opacity-70 pointer-events-none' : ''}">
     {#each ['Physical', 'Mental', 'Social', 'Extraordinary'] as group}
       <section>
         <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200 border-b border-gray-200 dark:border-gray-700 pb-2 mb-4">

@@ -52,7 +52,16 @@
         <div class="flex justify-between items-start">
           <div>
             <h1 class="text-4xl font-extrabold mb-2">{character.name}</h1>
-            <p class="text-blue-200 text-lg">Level {character.level} • {character.campaign || 'No Campaign'}</p>
+            <div class="text-blue-200 text-lg flex items-center space-x-2">
+              <span>Level {character.level} • </span>
+              {#if character.campaign}
+                <a href={`#/campaign/${encodeURIComponent(character.campaign)}`} class="hover:text-white transition-colors underline decoration-blue-400/50 hover:decoration-white">
+                  {character.campaign}
+                </a>
+              {:else}
+                <span>No Campaign</span>
+              {/if}
+            </div>
           </div>
           <div class="text-right">
             <span class="block text-sm text-blue-200 uppercase tracking-widest font-semibold mb-1">Player</span>

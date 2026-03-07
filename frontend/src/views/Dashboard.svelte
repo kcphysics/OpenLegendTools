@@ -66,15 +66,32 @@
   {:else}
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {#each characters as char}
-        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-xl transition-shadow flex flex-col">
-          <div class="p-6 flex-grow">
-            <h2 class="text-2xl font-bold mb-1 text-gray-900 dark:text-white cursor-pointer hover:text-blue-500 transition-colors"
-                on:click={() => push(`/character/${char.id}`)}>
-              {char.name}
-            </h2>
-            <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Level {char.level} • {char.campaign || 'No Campaign'}</p>
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-xl transition-shadow flex flex-col group">
+          <div class="px-6 py-5 -mt-10 relative">
+            <div class="bg-white dark:bg-gray-900 w-16 h-16 rounded-full flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold text-2xl shadow-md border-4 border-white dark:border-gray-800 mb-3">
+              {char.name.charAt(0)}
+            </div>
             
-            <div class="text-gray-700 dark:text-gray-300 line-clamp-3 mb-4">
+            <a href={`#/character/${char.id}`}>
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate" title={char.name}>
+                {char.name}
+              </h3>
+            </a>
+
+            {#if char.campaign}
+              <a 
+                href={`#/campaign/${encodeURIComponent(char.campaign)}`}
+                class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-4 truncate text-blue-600 dark:text-blue-400 hover:text-indigo-500 dark:hover:text-indigo-300 font-semibold z-10 relative inline-block"
+              >
+                 {char.campaign}
+              </a>
+            {:else}
+               <p class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-4 truncate text-blue-600 dark:text-blue-400">
+                 No Campaign
+               </p>
+            {/if}
+
+            <div class="border-t border-gray-100 dark:border-gray-700 pt-4 flex justify-between text-xs text-gray-500 dark:text-gray-400">
               {char.description || 'No description provided.'}
             </div>
             
