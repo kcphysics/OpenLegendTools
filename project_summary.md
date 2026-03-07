@@ -27,11 +27,12 @@ The project is built using a modern, containerized stack defined via `docker-com
   - [x] Setup Go project (zerolog, GORM, Postgres driver)
   - [x] Setup Svelte project via Vite
 - [ ] **Character Creation Tool - Backend API**
-  - [x] Implement YAML parser for Compendium data (Banes, Boons, Feats)
-  - [x] Implement Character DB schema (GORM)
-  - [x] Create REST endpoints for Compendium and Characters
-- [x] **Character Creation Tool - Frontend Web App**
+  - [x] **Character Creation Tool - Frontend Web App**
   - [x] Scaffold step-by-step wizard UI
   - [x] Implement point-buy and quick build logic
   - [x] Create Character Sheet view
   - [x] Wire up save functionality to Backend API
+- [ ] **Character Creation Tool - Perks & Flaws**
+  - [ ] Add `Perks` and `Flaws` arrays of strings to `models.go` Character struct (and re-migrate DB)
+  - [ ] Add Form Inputs to Step 1 Basics for Users to enter custom Perks and Flaws
+  - [ ] Render the Perks and Flaws on the `CharacterSheet.svelte` component

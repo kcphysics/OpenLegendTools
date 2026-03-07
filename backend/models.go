@@ -62,6 +62,8 @@ type Character struct {
 	PlayerName  string `json:"player_name"`
 	Campaign    string `json:"campaign"`
 	Description string `json:"description"`
+	Perks       pq.StringArray `gorm:"type:text[]" json:"perks"`
+	Flaws       pq.StringArray `gorm:"type:text[]" json:"flaws"`
 
 	Level int `json:"level"`
 	XP    int `json:"xp"`

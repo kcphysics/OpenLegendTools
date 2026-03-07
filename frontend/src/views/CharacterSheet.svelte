@@ -166,6 +166,47 @@
         </div>
       </div>
 
+      <!-- Perks & Flaws -->
+      {#if character.perks && character.perks.length > 0 || character.flaws && character.flaws.length > 0}
+        <div class="px-8 py-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            {#if character.perks && character.perks.length > 0}
+              <div>
+                <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200 border-b border-gray-300 dark:border-gray-600 pb-2 mb-4 flex items-center">
+                  <svg class="w-5 h-5 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                  Perks
+                </h3>
+                <ul class="space-y-3">
+                  {#each character.perks as perk}
+                    <li class="bg-white dark:bg-gray-800 p-3 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm text-sm text-gray-700 dark:text-gray-300">
+                      {perk}
+                    </li>
+                  {/each}
+                </ul>
+              </div>
+            {/if}
+
+            {#if character.flaws && character.flaws.length > 0}
+              <div>
+                <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200 border-b border-gray-300 dark:border-gray-600 pb-2 mb-4 flex items-center">
+                  <svg class="w-5 h-5 mr-2 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                  Flaws
+                </h3>
+                <ul class="space-y-3">
+                  {#each character.flaws as flaw}
+                    <li class="bg-white dark:bg-gray-800 p-3 rounded-lg border border-red-100 dark:border-red-900/30 shadow-sm text-sm text-gray-700 dark:text-gray-300">
+                      {flaw}
+                    </li>
+                  {/each}
+                </ul>
+              </div>
+            {/if}
+
+          </div>
+        </div>
+      {/if}
+
     </div>
   {/if}
 </div>

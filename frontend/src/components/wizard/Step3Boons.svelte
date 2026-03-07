@@ -98,7 +98,7 @@
           </div>
 
           <p class="text-sm text-gray-600 dark:text-gray-400 line-clamp-3 mb-3">{boon.description}</p>
-          <p class="text-xs font-medium text-gray-700 dark:text-gray-300 mt-auto"><strong class="text-gray-900 dark:text-white">Effect:</strong> <span class="line-clamp-2">{boon.effect}</span></p>
+          <div class="text-xs font-medium text-gray-700 dark:text-gray-300 mt-auto effect-content"><strong class="text-gray-900 dark:text-white">Effect:</strong> <span class="line-clamp-2">{@html boon.effect}</span></div>
         </div>
       {/each}
       

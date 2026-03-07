@@ -32,6 +32,9 @@ export interface Character {
     level: number;
     xp: number;
 
+    perks: string[];
+    flaws: string[];
+
     agility: number;
     fortitude: number;
     might: number;
@@ -62,6 +65,9 @@ const defaultCharacter: Character = {
     description: '',
     level: 1,
     xp: 0,
+
+    perks: [],
+    flaws: [],
 
     agility: 0,
     fortitude: 0,

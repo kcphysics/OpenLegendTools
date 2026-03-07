@@ -111,8 +111,7 @@
               <div class="flex justify-between mt-auto space-x-2">
                 <button 
                   on:click={() => updateAttribute(attr.id, false)}
-                  <!-- @ts-ignore -->
-                  disabled={$characterDraft[attr.id] === 0}
+                  disabled={$characterDraft[attr.id as keyof typeof $characterDraft] === 0}
                   class="flex-1 bg-red-100 hover:bg-red-200 text-red-700 dark:bg-red-900/40 dark:hover:bg-red-800/60 dark:text-red-300 font-bold py-1 px-2 rounded disabled:opacity-30 transition-colors"
                 >
                   -
@@ -123,8 +122,7 @@
                 </div>
                 <button 
                   on:click={() => updateAttribute(attr.id, true)}
-                  <!-- @ts-ignore -->
-                  disabled={$characterDraft[attr.id] >= 5 || pointsRemaining < (attributeCosts[($characterDraft[attr.id] || 0) + 1] - attributeCosts[$characterDraft[attr.id] || 0])}
+                  disabled={($characterDraft[attr.id as keyof typeof $characterDraft] as number) >= 5 || pointsRemaining < (attributeCosts[($characterDraft[attr.id as keyof typeof $characterDraft] as number) + 1] - attributeCosts[($characterDraft[attr.id as keyof typeof $characterDraft] as number)])}
                   class="flex-1 bg-green-100 hover:bg-green-200 text-green-700 dark:bg-green-900/40 dark:hover:bg-green-800/60 dark:text-green-300 font-bold py-1 px-2 rounded disabled:opacity-30 transition-colors"
                 >
                   +
