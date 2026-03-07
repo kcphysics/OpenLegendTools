@@ -49,6 +49,14 @@ func main() {
 		r.Get("/feats", getFeats(db))
 	})
 
+	r.Route("/api/characters", func(r chi.Router) {
+		r.Post("/", createCharacter(db))
+		r.Get("/", getCharacters(db))
+		r.Get("/{id}", getCharacter(db))
+		r.Put("/{id}", updateCharacter(db))
+		r.Delete("/{id}", deleteCharacter(db))
+	})
+
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8080"

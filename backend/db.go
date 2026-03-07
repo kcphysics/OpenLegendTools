@@ -51,7 +51,7 @@ func InitDB() *gorm.DB {
 	log.Info().Msg("Successfully connected to the database")
 
 	// Auto Migrate the schemas
-	if err := db.AutoMigrate(&Bane{}, &Boon{}, &Feat{}); err != nil {
+	if err := db.AutoMigrate(&Bane{}, &Boon{}, &Feat{}, &Character{}); err != nil {
 		log.Fatal().Err(err).Msg("Failed to migrate database schemas")
 	}
 

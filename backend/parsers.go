@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/lib/pq"
 	"github.com/rs/zerolog/log"
 	"gopkg.in/yaml.v3"
 	"gorm.io/gorm"
@@ -12,7 +13,7 @@ import (
 type ParsedBane struct {
 	Name             string   `yaml:"name"`
 	Tags             []string `yaml:"tags"`
-	PowerLevels      []int    `yaml:"power"`
+	PowerLevels      []int64  `yaml:"power"`
 	AttackAttributes []string `yaml:"attackAttributes"`
 	AttackTypes      []string `yaml:"attack"`
 	InvocationTime   string   `yaml:"invocationTime"`
@@ -35,8 +36,8 @@ type ParsedBoon struct {
 }
 
 type ParsedFeat struct {
-	Name         string `yaml:"name"`
-	Cost         int    `yaml:"cost"`
+	Name         string  `yaml:"name"`
+	Cost         []int64 `yaml:"cost"`
 	Description  string `yaml:"description"`
 	Prerequisite string `yaml:"prerequisite"`
 	Effect       string `yaml:"effect"`
@@ -80,10 +81,10 @@ func seedBanes(db *gorm.DB, path string) error {
 	for _, p := range parsed {
 		bane := Bane{
 			Name:             p.Name,
-			Tags:             p.Tags,
-			PowerLevels:      p.PowerLevels,
-			AttackAttributes: p.AttackAttributes,
-			AttackTypes:      p.AttackTypes,
+			Tags:             pq.StringArray(p.Tags),
+			PowerLevels:      pq.Int64Array(p.PowerLevels),
+			AttackAttributes: pq.StringArray(p.AttackAttributes),
+			AttackTypes:      pq.StringArray(p.AttackTypes),
 			InvocationTime:   p.InvocationTime,
 			Duration:         p.Duration,
 			Description:      p.Description,
@@ -114,7 +115,7 @@ func seedBoons(db *gorm.DB, path string) error {
 	for _, p := range parsed {
 		boon := Boon{
 			Name:            p.Name,
-			Tags:            p.Tags,
+			Tags:            pq.StringArray(p.Tags),
 			InvocationTime:  p.InvocationTime,
 			Duration:        p.Duration,
 			Description:     p.Description,
@@ -147,7 +148,7 @@ func seedFeats(db *gorm.DB, path string) error {
 	for _, p := range parsed {
 		feat := Feat{
 			Name:         p.Name,
-			Cost:         p.Cost,
+			Cost:         pq.Int64Array(p.Cost),
 			Description:  p.Description,
 			Prerequisite: p.Prerequisite,
 			Effect:       p.Effect,
